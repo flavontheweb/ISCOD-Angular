@@ -1,0 +1,65 @@
+<h2>Clients</h2>
+
+<!-- Stats : computed signals exposes par le service -->
+<div class="alert alert-info d-flex justify-content-between">
+  <span><strong>{{ clientService.activeCount() }}</strong> clients actifs</span>
+  <span>CA total : <strong>{{ clientService.totalRevenue() | currency:'EUR':'symbol':'1.0-0' }}</strong></span>
+</div>
+
+<!-- Recherche -->
+<div class="mb-3">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Rechercher un client..."
+    [value]="searchTerm()"
+    (input)="onSearchInput($event)"
+  />
+</div>
+
+<!-- Liste des clients -->
+@for (client of filteredClients(); track client.id) {
+  <app-client-card
+    [client]="client"
+    [isSelected]="selectedClient()?.id === client.id"
+    (select)="selectClient($event)"
+    (deleteRequest)="onDeleteRequest($event)"
+  />
+} @empty {
+  <div class="alert alert-secondary text-center">
+    Aucun client trouve.
+  </div>
+}
+
+<!-- Modal de confirmation de suppression -->
+<app-confirm-modal
+  title="Supprimer le client"
+  [visible]="clientToDelete() !== null"
+  (confirmed)="confirmDelete()"
+  (cancelled)="clientToDelete.set(null)"
+>
+  Etes-vous sur de vouloir supprimer <strong>{{ clientToDelete()?.name }}</strong> ?
+</app-confirm-modal>
+
+<!-- Formulaire d'edition -->
+@if (selectedClient(); as client) {
+  <app-client-form
+    [client]="client"
+    (saved)="onSave($event)"
+    (cancelled)="onCancelEdit()"
+  />
+} @else if (!newClient()) {
+  <p class="text-muted mt-3">Cliquez sur une card pour modifier le client.</p>
+}
+
+<!-- Formulaire d'ajout -->
+@if (newClient(); as client) {
+  <app-client-form
+    title="Nouveau client"
+    [client]="client"
+    (saved)="onAddSave($event)"
+    (cancelled)="onAddCancel()"
+  />
+}
+
+<button class="btn btn-primary mt-3" (click)="startAdd()">+ Nouveau client</button>

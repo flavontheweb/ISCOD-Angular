@@ -1,0 +1,49 @@
+<!-- La card represente un seul client -->
+<div
+  class="card mb-3"
+  [class.selected]="isSelected()"
+  (click)="onSelect()"
+  (keydown)="onCardKeydown($event)"
+>
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <h5 class="card-title">{{ client().name }}</h5>
+        <p class="card-text text-muted mb-1">{{ client().email }}</p>
+        <p class="card-text mb-1">
+          <small>Client depuis {{ client().createdAt | date:'dd/MM/yyyy' }}</small>
+        </p>
+        <p class="card-text">
+          <strong>CA :</strong>
+          <span [class]="getRevenueClass()">{{ client().revenue | currency:'EUR':'symbol':'1.0-0' }}</span>
+        </p>
+      </div>
+      <div class="text-end d-flex gap-2 align-items-center">
+        <!-- Badge de statut avec @switch -->
+        @switch (client().status) {
+          @case ('active') {
+            <span class="badge bg-success">Actif</span>
+          }
+          @case ('inactive') {
+            <span class="badge bg-danger">Inactif</span>
+          }
+          @case ('prospect') {
+            <span class="badge bg-warning text-dark">Prospect</span>
+          }
+        }
+        <app-satisfaction-badge [satisfaction]="client().satisfaction" />
+      </div>
+    </div>
+
+    <!-- Zone d'actions -->
+    <div class="mt-2 d-flex gap-2">
+      <button
+        class="btn btn-sm btn-outline-danger"
+        (click)="onDelete($event)"
+      >
+        Supprimer
+      </button>
+
+    </div>
+  </div>
+</div>

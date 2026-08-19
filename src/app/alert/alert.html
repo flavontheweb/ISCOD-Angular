@@ -1,0 +1,6 @@
+@for (alert of alertService.alerts(); track alert.id) {
+  <div [class]="'alert alert-' + alert.type + ' alert-dismissible'" role="alert">
+    {{ alert.message }}
+    <button type="button" class="btn-close" (click)="alertService.dismiss(alert.id)"></button>
+  </div>
+}

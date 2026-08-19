@@ -1,0 +1,41 @@
+<div class="card p-3 mt-3">
+  <h5 class="mb-3">{{ title() }}</h5>
+
+  <div class="mb-3">
+    <label class="form-label" for="client-name">Nom</label>
+    <input id="client-name" type="text" class="form-control" [(ngModel)]="editedClient.name" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="client-email">Email</label>
+    <input id="client-email" type="email" class="form-control" [(ngModel)]="editedClient.email" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="client-status">Statut</label>
+    <select id="client-status" class="form-select" [(ngModel)]="editedClient.status">
+      <option value="active">Actif</option>
+      <option value="inactive">Inactif</option>
+      <option value="prospect">Prospect</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="client-satisfaction">Satisfaction</label>
+    <select id="client-satisfaction" class="form-select" [(ngModel)]="editedClient.satisfaction">
+      <option value="satisfied">😊 Satisfait</option>
+      <option value="neutral">😐 Neutre</option>
+      <option value="dissatisfied">😞 Insatisfait</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="client-revenue">Chiffre d'affaires (€)</label>
+    <input id="client-revenue" type="number" class="form-control" [(ngModel)]="editedClient.revenue" />
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" (click)="save()">Sauvegarder</button>
+    <button class="btn btn-outline-secondary" (click)="cancel()">Annuler</button>
+  </div>
+</div>
